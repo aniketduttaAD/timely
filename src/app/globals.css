@@ -1,0 +1,776 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-plus-jakarta), sans-serif;
+  --font-mono: var(--font-jetbrains-mono), monospace;
+  --font-heading: var(--font-plus-jakarta), sans-serif;
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+:root {
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.145 0 0);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.145 0 0);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.145 0 0);
+  --primary: oklch(0.205 0 0);
+  --primary-foreground: oklch(0.985 0 0);
+  --secondary: oklch(0.97 0 0);
+  --secondary-foreground: oklch(0.205 0 0);
+  --muted: oklch(0.97 0 0);
+  --muted-foreground: oklch(0.556 0 0);
+  --accent: oklch(0.97 0 0);
+  --accent-foreground: oklch(0.205 0 0);
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: oklch(0.922 0 0);
+  --input: oklch(0.922 0 0);
+  --ring: oklch(0.708 0 0);
+  --chart-1: oklch(0.87 0 0);
+  --chart-2: oklch(0.556 0 0);
+  --chart-3: oklch(0.439 0 0);
+  --chart-4: oklch(0.371 0 0);
+  --chart-5: oklch(0.269 0 0);
+  --radius: 0.625rem;
+  --sidebar: oklch(0.985 0 0);
+  --sidebar-foreground: oklch(0.145 0 0);
+  --sidebar-primary: oklch(0.205 0 0);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.97 0 0);
+  --sidebar-accent-foreground: oklch(0.205 0 0);
+  --sidebar-border: oklch(0.922 0 0);
+  --sidebar-ring: oklch(0.708 0 0);
+}
+
+.dark {
+  --background: oklch(0.145 0 0);
+  --foreground: oklch(0.985 0 0);
+  --card: oklch(0.205 0 0);
+  --card-foreground: oklch(0.985 0 0);
+  --popover: oklch(0.205 0 0);
+  --popover-foreground: oklch(0.985 0 0);
+  --primary: oklch(0.922 0 0);
+  --primary-foreground: oklch(0.205 0 0);
+  --secondary: oklch(0.269 0 0);
+  --secondary-foreground: oklch(0.985 0 0);
+  --muted: oklch(0.269 0 0);
+  --muted-foreground: oklch(0.708 0 0);
+  --accent: oklch(0.269 0 0);
+  --accent-foreground: oklch(0.985 0 0);
+  --destructive: oklch(0.704 0.191 22.216);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.556 0 0);
+  --chart-1: oklch(0.87 0 0);
+  --chart-2: oklch(0.556 0 0);
+  --chart-3: oklch(0.439 0 0);
+  --chart-4: oklch(0.371 0 0);
+  --chart-5: oklch(0.269 0 0);
+  --sidebar: oklch(0.205 0 0);
+  --sidebar-foreground: oklch(0.985 0 0);
+  --sidebar-primary: oklch(0.488 0.243 264.376);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.269 0 0);
+  --sidebar-accent-foreground: oklch(0.985 0 0);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: oklch(0.556 0 0);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  html {
+    @apply font-sans;
+  }
+}
+
+/* ─── FullCalendar Custom Theme ──────────────────────────────────────────── */
+.custom-fullcalendar {
+  --fc-border-color: var(--border);
+  --fc-today-bg-color: transparent;
+  --fc-now-indicator-color: oklch(0.6 0.2 250);
+  --fc-event-bg-color: oklch(0.32 0.03 260);
+  --fc-event-border-color: transparent;
+  --fc-event-text-color: oklch(0.98 0 0);
+  --fc-page-bg-color: transparent;
+  --fc-neutral-bg-color: transparent;
+  --fc-highlight-color: color-mix(in srgb, oklch(0.6 0.15 250) 14%, transparent);
+  --fc-day-cell-height: 5.25rem;
+  --fc-day-cell-padding: 0.375rem;
+  --fc-day-badge-height: 1.375rem;
+  --fc-day-num-size: 1.75rem;
+  --fc-toolbar-btn-height: 2.375rem;
+  --fc-toolbar-btn-radius: 0.75rem;
+}
+
+/* ── Toolbar layout ──────────────────────────────────────── */
+.custom-fullcalendar .fc .fc-toolbar {
+  margin-bottom: 1.25rem !important;
+  gap: 0.625rem !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+}
+
+.custom-fullcalendar .fc-toolbar-chunk {
+  display: flex !important;
+  align-items: center !important;
+  gap: 0.375rem !important;
+}
+
+.custom-fullcalendar .fc-toolbar-chunk:nth-child(2) {
+  gap: 0 !important;
+}
+
+/* ── Toolbar buttons (uniform) ───────────────────────────── */
+.custom-fullcalendar .fc-button {
+  border-radius: var(--fc-toolbar-btn-radius) !important;
+  font-size: 0.8125rem !important;
+  font-weight: 600 !important;
+  text-transform: none !important;
+  padding: 0 0.875rem !important;
+  height: var(--fc-toolbar-btn-height) !important;
+  min-height: var(--fc-toolbar-btn-height) !important;
+  line-height: 1 !important;
+  color: var(--foreground) !important;
+  background: var(--background) !important;
+  border: 1px solid var(--border) !important;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04) !important;
+  transition:
+    background 0.15s ease,
+    color 0.15s ease,
+    border-color 0.15s ease !important;
+  cursor: pointer !important;
+  letter-spacing: 0 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+.custom-fullcalendar .fc-prev-button,
+.custom-fullcalendar .fc-next-button {
+  width: var(--fc-toolbar-btn-height) !important;
+  min-width: var(--fc-toolbar-btn-height) !important;
+  padding: 0 !important;
+}
+
+.custom-fullcalendar .fc-today-button {
+  min-width: 4.5rem !important;
+}
+
+.custom-fullcalendar .fc-button-group {
+  border-radius: var(--fc-toolbar-btn-radius) !important;
+  overflow: hidden !important;
+  border: 1px solid var(--border) !important;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04) !important;
+  display: inline-flex !important;
+  height: var(--fc-toolbar-btn-height) !important;
+}
+
+.custom-fullcalendar .fc-button-group > .fc-button {
+  border-radius: 0 !important;
+  border: none !important;
+  box-shadow: none !important;
+  border-right: 1px solid var(--border) !important;
+  height: 100% !important;
+  min-width: 4.25rem !important;
+  flex: 1 1 0 !important;
+}
+
+.custom-fullcalendar .fc-button-group > .fc-button:last-child {
+  border-right: none !important;
+}
+
+.custom-fullcalendar .fc-button:hover {
+  background: var(--muted) !important;
+  color: var(--foreground) !important;
+}
+
+.custom-fullcalendar .fc-button-primary:not(:disabled).fc-button-active,
+.custom-fullcalendar .fc-button-primary:not(:disabled):active {
+  background: var(--primary) !important;
+  color: var(--primary-foreground) !important;
+  border-color: var(--primary) !important;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12) !important;
+}
+
+.custom-fullcalendar .fc-button-group > .fc-button-primary:not(:disabled).fc-button-active {
+  border-right-color: color-mix(in srgb, var(--primary) 80%, var(--border)) !important;
+}
+
+.custom-fullcalendar .fc-button:focus-visible {
+  outline: 2px solid var(--ring) !important;
+  outline-offset: 2px !important;
+  box-shadow: none !important;
+}
+
+.custom-fullcalendar .fc-button:disabled {
+  opacity: 0.45 !important;
+}
+
+/* New Event primary action */
+.custom-fullcalendar .fc-addEvent-button {
+  background: var(--primary) !important;
+  color: var(--primary-foreground) !important;
+  border-color: var(--primary) !important;
+  font-weight: 700 !important;
+  min-width: 5.5rem !important;
+}
+
+.custom-fullcalendar .fc-addEvent-button:hover {
+  filter: brightness(1.06) !important;
+  background: var(--primary) !important;
+  color: var(--primary-foreground) !important;
+}
+
+/* ── Toolbar title ───────────────────────────────────────── */
+.custom-fullcalendar .fc-toolbar-title {
+  font-size: 1.25rem !important;
+  font-weight: 800 !important;
+  color: var(--foreground) !important;
+  letter-spacing: -0.03em !important;
+  padding: 0 0.25rem !important;
+}
+
+/* ── Grid borders ────────────────────────────────────────── */
+.custom-fullcalendar .fc-theme-standard td,
+.custom-fullcalendar .fc-theme-standard th {
+  border-color: color-mix(in srgb, var(--border) 85%, transparent) !important;
+}
+
+.custom-fullcalendar .fc-scrollgrid {
+  border-radius: 0.875rem !important;
+  overflow: hidden !important;
+  border-color: var(--border) !important;
+}
+
+.custom-fullcalendar .fc-scrollgrid-section > * {
+  border-color: color-mix(in srgb, var(--border) 85%, transparent) !important;
+}
+
+/* ── Column headers (Mon, Tue …) ─────────────────────────── */
+.custom-fullcalendar .fc-col-header-cell {
+  background: color-mix(in srgb, var(--muted) 70%, transparent) !important;
+  padding: 0.75rem 0.5rem !important;
+  font-size: 0.6875rem !important;
+  font-weight: 700 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.08em !important;
+  color: var(--muted-foreground) !important;
+}
+
+.custom-fullcalendar .fc-col-header-cell-cushion {
+  padding: 0 !important;
+}
+
+/* ── Day cells (uniform sizing) ──────────────────────────── */
+.custom-fullcalendar .fc-dayGridMonth-view .fc-scrollgrid-sync-table {
+  table-layout: fixed !important;
+  width: 100% !important;
+}
+
+.custom-fullcalendar .fc-dayGridMonth-view .fc-daygrid-day {
+  height: var(--fc-day-cell-height) !important;
+  min-height: var(--fc-day-cell-height) !important;
+  max-height: var(--fc-day-cell-height) !important;
+  vertical-align: top !important;
+}
+
+.custom-fullcalendar .fc-daygrid-day-frame {
+  height: 100% !important;
+  min-height: 100% !important;
+  padding: var(--fc-day-cell-padding) !important;
+  display: flex !important;
+  flex-direction: column !important;
+  box-sizing: border-box !important;
+}
+
+.custom-fullcalendar .fc-dayGridMonth-view .fc-daygrid-day-frame {
+  cursor: pointer !important;
+}
+
+.custom-fullcalendar .fc-dayGridMonth-view .fc-daygrid-day-events,
+.custom-fullcalendar .fc-dayGridMonth-view .fc-daygrid-day-bottom {
+  display: none !important;
+}
+
+.custom-fullcalendar .fc-daygrid-day-top {
+  display: flex !important;
+  justify-content: flex-end !important;
+  align-items: center !important;
+  flex-shrink: 0 !important;
+  min-height: var(--fc-day-num-size) !important;
+  padding: 0 !important;
+  margin-bottom: 0.125rem !important;
+}
+
+.custom-fullcalendar .fc-custom-day-count-wrap {
+  margin-top: auto !important;
+  flex-shrink: 0 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 100% !important;
+  min-height: var(--fc-day-badge-height) !important;
+  padding: 0 0.125rem !important;
+  box-sizing: border-box !important;
+}
+
+.custom-fullcalendar .fc-custom-day-count {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  min-width: var(--fc-day-badge-height) !important;
+  min-height: var(--fc-day-badge-height) !important;
+  font-size: 0.625rem !important;
+  font-weight: 700 !important;
+  line-height: 1 !important;
+  text-align: center !important;
+  color: var(--muted-foreground) !important;
+  background: color-mix(in srgb, var(--muted) 75%, transparent) !important;
+  border-radius: 9999px !important;
+  padding: 0.125rem 0.375rem !important;
+  max-width: 100% !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+}
+
+.custom-fullcalendar .fc-custom-day-count--empty {
+  visibility: hidden !important;
+  background: transparent !important;
+  pointer-events: none !important;
+}
+
+.custom-fullcalendar .fc-day-today .fc-custom-day-count:not(.fc-custom-day-count--empty) {
+  background: color-mix(in srgb, var(--primary) 18%, var(--muted)) !important;
+  color: var(--foreground) !important;
+}
+
+.custom-fullcalendar .fc-daygrid-day-events {
+  margin: 0 0.25rem 0.375rem !important;
+  padding-bottom: 0.125rem !important;
+}
+
+.custom-fullcalendar .fc-daygrid-day-bottom {
+  margin: 0 0.375rem 0.375rem !important;
+}
+
+.custom-fullcalendar .fc-daygrid-more-link {
+  font-size: 0.6875rem !important;
+  font-weight: 700 !important;
+  color: var(--muted-foreground) !important;
+  padding: 0.125rem 0.375rem !important;
+  border-radius: 0.375rem !important;
+  margin-top: 0.125rem !important;
+}
+
+.custom-fullcalendar .fc-daygrid-more-link:hover {
+  background: var(--muted) !important;
+  color: var(--foreground) !important;
+}
+
+.custom-fullcalendar .fc-day-other .fc-daygrid-day-number {
+  color: var(--muted-foreground) !important;
+  opacity: 0.55 !important;
+}
+
+/* ── Day number (uniform footprint) ──────────────────────── */
+.custom-fullcalendar .fc-daygrid-day-number {
+  font-size: 0.8125rem !important;
+  font-weight: 600 !important;
+  color: var(--foreground) !important;
+  width: var(--fc-day-num-size) !important;
+  height: var(--fc-day-num-size) !important;
+  padding: 0 !important;
+  line-height: 1 !important;
+  border-radius: 9999px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  transition: background 0.12s ease !important;
+  box-sizing: border-box !important;
+}
+
+.custom-fullcalendar .fc-daygrid-day:hover .fc-daygrid-day-number {
+  background: var(--muted) !important;
+}
+
+/* ── Today cell ──────────────────────────────────────────── */
+.custom-fullcalendar .fc-day-today {
+  background: color-mix(in srgb, oklch(0.6 0.15 250) 9%, transparent) !important;
+}
+
+.custom-fullcalendar .fc-day-today .fc-daygrid-day-number {
+  background: var(--primary) !important;
+  color: var(--primary-foreground) !important;
+  font-weight: 700 !important;
+}
+
+/* ── Event pills ─────────────────────────────────────────── */
+.custom-fullcalendar .fc-daygrid-event-harness {
+  margin-bottom: 0.1875rem !important;
+}
+
+.custom-fullcalendar .fc-daygrid-event {
+  border-radius: 0.4375rem !important;
+  margin-top: 0 !important;
+  border: none !important;
+}
+
+.custom-fullcalendar .fc-event {
+  border-radius: 0.4375rem !important;
+  padding: 0.1875rem 0.5rem !important;
+  font-size: 0.75rem !important;
+  font-weight: 600 !important;
+  line-height: 1.35 !important;
+  border: none !important;
+  cursor: pointer !important;
+  background: var(--fc-event-bg-color) !important;
+  color: var(--fc-event-text-color) !important;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1) !important;
+  transition:
+    filter 0.15s ease,
+    transform 0.15s ease !important;
+}
+
+.custom-fullcalendar .fc-event-main {
+  color: inherit !important;
+}
+
+.custom-fullcalendar .fc-event-time {
+  font-weight: 700 !important;
+  opacity: 0.92 !important;
+}
+
+.custom-fullcalendar .fc-event-title {
+  font-weight: 600 !important;
+}
+
+.custom-fullcalendar .fc-event:hover {
+  filter: brightness(1.1) !important;
+  transform: translateY(-1px) !important;
+}
+
+.custom-fullcalendar .fc-day-today .fc-event {
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.18) !important;
+}
+
+.custom-fullcalendar .fc-h-event .fc-event-main-frame {
+  padding: 0.0625rem 0 !important;
+}
+
+/* ── Time grid ───────────────────────────────────────────── */
+.custom-fullcalendar .fc-timegrid-slot {
+  height: 3rem !important;
+}
+
+.custom-fullcalendar .fc-timegrid-slot-label {
+  font-size: 0.75rem !important;
+  font-weight: 500 !important;
+  color: var(--muted-foreground) !important;
+  padding-right: 0.75rem !important;
+}
+
+.custom-fullcalendar .fc-timegrid-axis-cushion {
+  padding: 0 0.75rem !important;
+}
+
+.custom-fullcalendar .fc-timegrid-col-frame {
+  padding: 0 0.125rem !important;
+}
+
+.custom-fullcalendar .fc-timegrid-event {
+  border-radius: 0.5rem !important;
+  padding: 0.25rem 0.5rem !important;
+  margin: 0 0.125rem !important;
+}
+
+.custom-fullcalendar .fc-timegrid-col-header-cell-cushion {
+  padding: 0.75rem 0.5rem !important;
+  font-size: 0.8125rem !important;
+  font-weight: 600 !important;
+}
+
+/* ── Now indicator ───────────────────────────────────────── */
+.custom-fullcalendar .fc-timegrid-now-indicator-line {
+  border-color: oklch(0.6 0.2 25) !important;
+  border-width: 2px !important;
+}
+
+.custom-fullcalendar .fc-timegrid-now-indicator-arrow {
+  border-top-color: oklch(0.6 0.2 25) !important;
+  border-bottom-color: oklch(0.6 0.2 25) !important;
+}
+
+/* ── List view (match month card styling) ───────────────── */
+.custom-fullcalendar .fc-listWeek-view .fc-scroller,
+.custom-fullcalendar .fc-listMonth-view .fc-scroller {
+  border-radius: 0.875rem !important;
+}
+
+.custom-fullcalendar .fc-list {
+  border-radius: 0.875rem !important;
+  overflow: hidden !important;
+  border: 1px solid color-mix(in srgb, var(--border) 85%, transparent) !important;
+}
+
+.custom-fullcalendar .fc-list-table {
+  width: 100% !important;
+}
+
+.custom-fullcalendar .fc-list-empty {
+  background: color-mix(in srgb, var(--muted) 35%, transparent) !important;
+  color: var(--muted-foreground) !important;
+  font-size: 0.875rem !important;
+  font-weight: 500 !important;
+  padding: 2.5rem 1.25rem !important;
+  border-radius: 0.875rem !important;
+  border: 1px dashed color-mix(in srgb, var(--border) 90%, transparent) !important;
+  margin: 0.25rem 0 !important;
+  text-align: center !important;
+}
+
+.custom-fullcalendar .fc-list-day-cushion {
+  background: color-mix(in srgb, var(--muted) 70%, transparent) !important;
+  padding: 0.625rem 1rem !important;
+  font-size: 0.6875rem !important;
+  font-weight: 700 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.08em !important;
+  color: var(--muted-foreground) !important;
+}
+
+.custom-fullcalendar .fc-list-event td {
+  padding: 0.875rem 1rem !important;
+  border-color: color-mix(in srgb, var(--border) 85%, transparent) !important;
+  vertical-align: middle !important;
+}
+
+.custom-fullcalendar .fc-list-event {
+  cursor: pointer !important;
+}
+
+.custom-fullcalendar .fc-list-event:hover td {
+  background: color-mix(in srgb, var(--muted) 55%, transparent) !important;
+}
+
+.custom-fullcalendar .fc-list-event-dot {
+  border-color: var(--primary) !important;
+  border-width: 6px !important;
+}
+
+.custom-fullcalendar .fc-list-event-time {
+  font-size: 0.8125rem !important;
+  font-weight: 600 !important;
+  color: var(--muted-foreground) !important;
+  padding-right: 0.875rem !important;
+  white-space: nowrap !important;
+}
+
+.custom-fullcalendar .fc-list-event-title {
+  font-size: 0.875rem !important;
+  font-weight: 600 !important;
+  color: var(--foreground) !important;
+}
+
+/* ── "more" popover ──────────────────────────────────────── */
+.custom-fullcalendar .fc-more-popover {
+  border: 1px solid var(--border) !important;
+  border-radius: 0.75rem !important;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12) !important;
+  background: var(--popover) !important;
+  overflow: hidden !important;
+}
+
+.custom-fullcalendar .fc-more-popover .fc-popover-title {
+  font-size: 0.75rem !important;
+  font-weight: 700 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.07em !important;
+  color: var(--muted-foreground) !important;
+  background: var(--muted) !important;
+  padding: 0.625rem 1rem !important;
+}
+
+.custom-fullcalendar .fc-more-popover .fc-popover-body {
+  padding: 0.375rem !important;
+}
+
+.custom-fullcalendar .fc-more-popover .fc-daygrid-event-harness {
+  margin: 0.25rem 0.375rem !important;
+}
+
+/* ── Dark mode overrides ─────────────────────────────────── */
+.dark .custom-fullcalendar {
+  --fc-event-bg-color: oklch(0.48 0.08 250);
+}
+
+.dark .custom-fullcalendar .fc-day-today {
+  background: color-mix(in srgb, oklch(0.6 0.15 250) 12%, transparent) !important;
+}
+
+/* ── Responsive: mobile (< 640px) ───────────────────────── */
+@media (max-width: 639px) {
+  .custom-fullcalendar {
+    --fc-day-cell-height: 3.125rem;
+    --fc-day-cell-padding: 0.1875rem;
+    --fc-day-badge-height: 1rem;
+    --fc-day-num-size: 1.375rem;
+    --fc-toolbar-btn-height: 2rem;
+    --fc-toolbar-btn-radius: 0.625rem;
+  }
+
+  .custom-fullcalendar .fc .fc-toolbar {
+    display: grid !important;
+    grid-template-columns: 1fr auto !important;
+    grid-template-areas:
+      "title nav"
+      ". views" !important;
+    gap: 0.375rem 0.5rem !important;
+    margin-bottom: 0.625rem !important;
+    align-items: center !important;
+  }
+
+  .custom-fullcalendar .fc-toolbar-chunk:nth-child(1) {
+    grid-area: title !important;
+    justify-content: flex-start !important;
+    width: auto !important;
+    min-width: 0 !important;
+  }
+
+  .custom-fullcalendar .fc-toolbar-chunk:nth-child(2) {
+    grid-area: nav !important;
+    justify-content: flex-end !important;
+    width: auto !important;
+    gap: 0.375rem !important;
+  }
+
+  .custom-fullcalendar .fc-toolbar-chunk:nth-child(3) {
+    grid-area: views !important;
+    grid-column: 2 !important;
+    justify-content: flex-end !important;
+    width: auto !important;
+    margin-left: auto !important;
+  }
+
+  .custom-fullcalendar .fc-toolbar-chunk:nth-child(3) .fc-button-group {
+    width: auto !important;
+    min-width: 9rem !important;
+  }
+
+  .custom-fullcalendar .fc-toolbar-title {
+    font-size: 1.0625rem !important;
+    text-align: left !important;
+    width: auto !important;
+    padding: 0 !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+  }
+
+  .custom-fullcalendar .fc-button {
+    font-size: 0.75rem !important;
+  }
+
+  .custom-fullcalendar .fc-button-group > .fc-button {
+    min-width: 0 !important;
+    flex: 1 1 50% !important;
+    padding: 0 0.75rem !important;
+  }
+
+  .custom-fullcalendar .fc-prev-button,
+  .custom-fullcalendar .fc-next-button {
+    width: var(--fc-toolbar-btn-height) !important;
+    min-width: var(--fc-toolbar-btn-height) !important;
+    flex: 0 0 var(--fc-toolbar-btn-height) !important;
+  }
+
+  .custom-fullcalendar .fc-daygrid-day-number {
+    font-size: 0.6875rem !important;
+  }
+
+  .custom-fullcalendar .fc-col-header-cell {
+    font-size: 0.5625rem !important;
+    padding: 0.5rem 0.125rem !important;
+    letter-spacing: 0.05em !important;
+  }
+
+  .custom-fullcalendar .fc-custom-day-count:not(.fc-custom-day-count--empty) {
+    min-width: 1rem !important;
+    font-size: 0.5625rem !important;
+    padding: 0 !important;
+  }
+
+  .custom-fullcalendar .fc-list-empty {
+    padding: 2rem 1rem !important;
+    font-size: 0.8125rem !important;
+  }
+
+  .custom-fullcalendar .fc-list-event td {
+    padding: 0.75rem 0.875rem !important;
+  }
+}
+
+/* ── Responsive: tablet (640px–1024px) ──────────────────── */
+@media (min-width: 640px) and (max-width: 1023px) {
+  .custom-fullcalendar {
+    --fc-day-cell-height: 4.75rem;
+  }
+
+  .custom-fullcalendar .fc-toolbar-title {
+    font-size: 1.125rem !important;
+  }
+}
+
+/* ── Responsive: large screens ───────────────────────────── */
+@media (min-width: 1024px) {
+  .custom-fullcalendar {
+    --fc-day-cell-height: 5.75rem;
+  }
+}

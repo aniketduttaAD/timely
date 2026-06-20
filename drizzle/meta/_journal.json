@@ -1,0 +1,20 @@
+{
+  "version": "7",
+  "dialect": "sqlite",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "6",
+      "when": 1782000000000,
+      "tag": "schema",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "6",
+      "when": 1782000000001,
+      "tag": "0001_add_todo_linked_event_title",
+      "breakpoints": true
+    }
+  ]
+}
