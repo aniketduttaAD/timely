@@ -136,6 +136,23 @@ export const sentReminders = sqliteTable(
   (t) => [index("sent_reminder_user_event_idx").on(t.userId, t.eventId)]
 );
 
+export const pushSubscriptions = sqliteTable(
+  "push_subscription",
+  {
+    id: text("id")
+      .primaryKey()
+      .$defaultFn(() => crypto.randomUUID()),
+    userId: text("user_id")
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
+    endpoint: text("endpoint").notNull().unique(),
+    p256dh: text("p256dh").notNull(),
+    auth: text("auth").notNull(),
+    createdAt: integer("created_at", { mode: "timestamp" }).default(sql`(strftime('%s', 'now'))`),
+  },
+  (t) => [index("push_sub_user_idx").on(t.userId)]
+);
+
 export const studySubjects = sqliteTable(
   "study_subject",
   {

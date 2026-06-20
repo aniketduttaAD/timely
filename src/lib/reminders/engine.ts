@@ -8,6 +8,7 @@ import {
   repairMergedDeviceSuffix,
 } from "../whatsapp/service";
 import { getWhatsAppBotPhone } from "../whatsapp/state";
+import { sendWebPushToUser } from "../push/service";
 
 /**
  * Runs the background reminder engine.
@@ -106,6 +107,7 @@ export async function runReminderEngine(): Promise<void> {
         const wantsWhatsApp = rule.channel === "whatsapp" || rule.channel === "both";
         const wantsWeb = rule.channel === "web" || rule.channel === "both";
         let whatsappSent = false;
+        let webSent = false;
 
         if (wantsWhatsApp) {
           console.log(`[Reminder Engine] WhatsApp dispatch for user ${user.id}`);
@@ -137,17 +139,20 @@ export async function runReminderEngine(): Promise<void> {
         }
 
         if (wantsWeb) {
-          console.log(
-            `[Web Notification] User ${user.id}: "${event.summary}" starting in ${rule.remindBeforeMinutes}m`
-          );
+          console.log(`[Reminder Engine] Web push dispatch for user ${user.id}`);
+          webSent = await sendWebPushToUser(user.id, {
+            title: `📅 ${event.summary}`,
+            body: `Starting in ${rule.remindBeforeMinutes} minutes`,
+            data: { eventId: event.id },
+          });
+          console.log(`[Reminder Engine] Web push result: ${webSent}`);
         }
 
-        // Only mark sent when the required channel(s) succeeded.
-        // For "both", WhatsApp must succeed — web is just a log, not a substitute.
+        // Mark sent when at least one requested channel succeeded.
         const shouldMarkSent =
-          rule.channel === "web" ||
+          (rule.channel === "web" && webSent) ||
           (rule.channel === "whatsapp" && whatsappSent) ||
-          (rule.channel === "both" && whatsappSent);
+          (rule.channel === "both" && (whatsappSent || webSent));
 
         if (shouldMarkSent) {
           await db.insert(sentReminders).values({
@@ -156,10 +161,17 @@ export async function runReminderEngine(): Promise<void> {
             remindedAt: new Date(),
           });
           console.log(`[Reminder Engine] Marked "${event.summary}" as sent`);
-        } else if (wantsWhatsApp && !whatsappSent) {
-          console.warn(
-            `[Reminder Engine] WhatsApp failed for "${event.summary}" — will retry next tick`
-          );
+        } else {
+          if (wantsWhatsApp && !whatsappSent) {
+            console.warn(
+              `[Reminder Engine] WhatsApp failed for "${event.summary}" — will retry next tick`
+            );
+          }
+          if (wantsWeb && !webSent) {
+            console.warn(
+              `[Reminder Engine] Web push failed for "${event.summary}" — will retry next tick`
+            );
+          }
         }
       }
     } catch (err) {
