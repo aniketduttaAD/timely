@@ -2,13 +2,13 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { LayoutDashboard, Calendar, BookOpen, CheckSquare } from "lucide-react";
+import { LayoutDashboard, Calendar, Bell, CheckSquare } from "lucide-react";
 
 const navItems = [
   { name: "Dashboard", href: "/dashboard", icon: LayoutDashboard, short: "Home" },
   { name: "Calendar", href: "/calendar", icon: Calendar, short: "Calendar" },
   { name: "Tasks", href: "/tasks", icon: CheckSquare, short: "Tasks" },
-  { name: "Planner", href: "/study", icon: BookOpen, short: "Plan" },
+  { name: "All Reminders", href: "/reminders", icon: Bell, short: "Reminders" },
 ];
 
 export function SidebarNav() {

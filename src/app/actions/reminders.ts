@@ -57,7 +57,7 @@ export async function createReminderRuleAction(data: {
     });
 
     revalidatePath("/dashboard");
-    revalidatePath("/study");
+    revalidatePath("/reminders");
     return { success: true, rule };
   } catch (error: unknown) {
     console.error("Server Action createReminderRuleAction failed:", error);
@@ -77,7 +77,7 @@ export async function toggleReminderRuleAction(ruleId: string, enabled: boolean)
       .where(and(eq(reminderRules.id, ruleId), eq(reminderRules.userId, user.id!)));
 
     revalidatePath("/dashboard");
-    revalidatePath("/study");
+    revalidatePath("/reminders");
     return { success: true };
   } catch (error: unknown) {
     console.error("Server Action toggleReminderRuleAction failed:", error);
@@ -111,7 +111,7 @@ export async function deleteReminderRuleAction(ruleId: string) {
     });
 
     revalidatePath("/dashboard");
-    revalidatePath("/study");
+    revalidatePath("/reminders");
     return { success: true };
   } catch (error: unknown) {
     console.error("Server Action deleteReminderRuleAction failed:", error);

@@ -153,23 +153,6 @@ export const pushSubscriptions = sqliteTable(
   (t) => [index("push_sub_user_idx").on(t.userId)]
 );
 
-export const studySubjects = sqliteTable(
-  "study_subject",
-  {
-    id: text("id")
-      .primaryKey()
-      .$defaultFn(() => crypto.randomUUID()),
-    userId: text("user_id")
-      .notNull()
-      .references(() => users.id, { onDelete: "cascade" }),
-    name: text("name").notNull(),
-    color: text("color").notNull(),
-    schedule: text("schedule"), // JSON block detailing study slots
-    active: integer("active", { mode: "boolean" }).notNull().default(true),
-  },
-  (t) => [index("study_subject_user_idx").on(t.userId)]
-);
-
 export const todos = sqliteTable(
   "todo",
   {

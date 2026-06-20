@@ -56,7 +56,7 @@ export default async function LandingPage() {
         </h1>
         <p className="text-lg md:text-xl text-zinc-600 dark:text-zinc-400 max-w-2xl leading-relaxed mb-10">
           Timely connects Google Calendar with automated WhatsApp and web reminders. Manage events,
-          schedule study sessions, and never miss what matters.
+          track tasks, and never miss what matters.
         </p>
 
         <div className="flex flex-col sm:flex-row gap-4 w-full justify-center">

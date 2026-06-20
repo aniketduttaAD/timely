@@ -3,7 +3,7 @@ import { listEvents } from "@/lib/google/calendar";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { CalendarDays, CalendarPlus, BookOpen, AlertCircle } from "lucide-react";
+import { CalendarDays, CalendarPlus, Bell, AlertCircle } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { TodayTasksWidget } from "@/components/today-tasks-widget";
 
@@ -70,13 +70,13 @@ export default async function DashboardPage() {
               Add Event
             </Button>
           </Link>
-          <Link href="/study">
+          <Link href="/reminders">
             <Button
               variant="outline"
               className="flex items-center gap-2 rounded-xl border-zinc-200 dark:border-zinc-800 bg-white/50 dark:bg-zinc-900/50 backdrop-blur-sm cursor-pointer active:scale-[0.98] transition-all"
             >
-              <BookOpen className="h-4 w-4" />
-              Study Mode
+              <Bell className="h-4 w-4" />
+              Reminders
             </Button>
           </Link>
         </div>

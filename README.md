@@ -10,8 +10,6 @@ Google Calendar and tasks, unified with WhatsApp reminders. Sign in with Google,
 
 **Dashboard** — Today’s agenda, upcoming events, and quick task overview in one place.
 
-**Study planner** — Define subjects with weekly time slots and auto-schedule study blocks into Google Calendar for the next 7 days.
-
 **Reminders** — Background scheduler sends WhatsApp messages before events based on your rules.
 
 **WhatsApp bot** — Link your number from the dashboard, then use commands like `today`, `upcoming`, `search`, `todo`, `event`, `done`, and `help` to manage your schedule from chat.
