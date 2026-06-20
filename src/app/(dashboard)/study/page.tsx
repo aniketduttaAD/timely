@@ -11,7 +11,6 @@ import {
 } from "@/app/actions/study";
 import {
   getReminderRulesAction,
-  createReminderRuleAction,
   toggleReminderRuleAction,
   deleteReminderRuleAction,
 } from "@/app/actions/reminders";
@@ -39,6 +38,7 @@ import {
   ShieldCheck,
   ShieldAlert,
 } from "lucide-react";
+import { FormSelect } from "@/components/form-select";
 
 interface StudySlot {
   day: string;
@@ -71,13 +71,7 @@ export default function PlannerPage() {
   const [slotStart, setSlotStart] = useState("09:00");
   const [slotEnd, setSlotEnd] = useState("11:00");
 
-  // ── Reminder form state ──────────────────────────────────────────────
-  const [newEventId, setNewEventId] = useState("");
-  const [newChannel, setNewChannel] = useState("both");
-  const [newMinutes, setNewMinutes] = useState("15");
-  const [createError, setCreateError] = useState("");
-
-  // ── Shared: calendar events (used by both tabs) ──────────────────────
+  // ── Shared: calendar events (event names for reminder list) ───────────
   const { data: events } = useQuery({
     queryKey: ["events"],
     queryFn: async () => {
@@ -140,22 +134,6 @@ export default function PlannerPage() {
     },
   });
 
-  const createRuleMutation = useMutation({
-    mutationFn: async (data: Parameters<typeof createReminderRuleAction>[0]) => {
-      const res = await createReminderRuleAction(data);
-      if (!res.success) throw new Error(res.error || "Failed to create reminder rule");
-      return res;
-    },
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["reminder-rules"] });
-      setNewEventId("");
-      setNewChannel("both");
-      setNewMinutes("15");
-      setCreateError("");
-    },
-    onError: (err: Error) => setCreateError(err.message),
-  });
-
   const toggleRuleMutation = useMutation({
     mutationFn: (data: { id: string; enabled: boolean }) =>
       toggleReminderRuleAction(data.id, data.enabled),
@@ -187,34 +165,18 @@ export default function PlannerPage() {
     return matched ? matched.summary || "No Title" : `Event (${eventId.substring(0, 8)}...)`;
   };
 
-  const unlinkedEvents = (events || []).filter(
-    (ev) => !(rules || []).some((rule) => rule.eventId === ev.id)
-  );
-
-  const handleCreateRule = (e: React.FormEvent) => {
-    e.preventDefault();
-    setCreateError("");
-    if (!newEventId) return;
-    createRuleMutation.mutate({
-      eventId: newEventId,
-      channel: newChannel,
-      remindBeforeMinutes: Number(newMinutes),
-      enabled: true,
-    });
-  };
-
   return (
-    <div className="space-y-8 animate-in fade-in-50 duration-500">
+    <div className="space-y-5 sm:space-y-8 animate-in fade-in-50 duration-500 max-md:pb-2">
       {/* Page header + tab switcher */}
-      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 sm:gap-4">
         <div>
-          <h1 className="text-3xl font-extrabold tracking-tight text-zinc-900 dark:text-zinc-50">
+          <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-zinc-900 dark:text-zinc-50">
             {activeTab === "study" ? "Study Planner" : "Reminders"}
           </h1>
-          <p className="text-zinc-500 dark:text-zinc-400 mt-1">
+          <p className="text-zinc-500 dark:text-zinc-400 mt-1 text-sm sm:text-base">
             {activeTab === "study"
               ? "Define subjects, configure weekly slots, and push sessions to Google Calendar."
-              : "Bind event-based notification rules dispatched via WhatsApp or web push."}
+              : "View, enable, or remove reminder rules created from your calendar events."}
           </p>
         </div>
 
@@ -246,9 +208,9 @@ export default function PlannerPage() {
 
       {/* ────────────── STUDY TAB ────────────── */}
       {activeTab === "study" && (
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-5 lg:gap-8">
           {/* Subjects list */}
-          <div className="lg:col-span-2">
+          <div className="lg:col-span-2 order-2 lg:order-1">
             <Card className="border-zinc-200/60 dark:border-zinc-800/60 bg-white/50 dark:bg-zinc-900/50 backdrop-blur-md">
               <CardHeader>
                 <CardTitle className="text-xl font-bold">Your Subjects</CardTitle>
@@ -263,7 +225,11 @@ export default function PlannerPage() {
                 ) : (subjects || []).length === 0 ? (
                   <div className="text-center py-16 text-zinc-400 dark:text-zinc-500">
                     <BookOpen className="h-12 w-12 mx-auto stroke-1 opacity-50 mb-3" />
-                    No study subjects yet. Add one in the panel on the right.
+                    No study subjects yet.{" "}
+                    <span className="max-lg:block max-lg:mt-1">
+                      <span className="lg:hidden">Use the form below to add one.</span>
+                      <span className="hidden lg:inline">Add one in the panel on the right.</span>
+                    </span>
                   </div>
                 ) : (
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -356,7 +322,7 @@ export default function PlannerPage() {
           </div>
 
           {/* Add subject form */}
-          <div>
+          <div className="order-1 lg:order-2">
             <Card className="border-zinc-200/60 dark:border-zinc-800/60 bg-white/50 dark:bg-zinc-900/50 backdrop-blur-md">
               <CardHeader>
                 <CardTitle className="text-lg font-bold">New Subject</CardTitle>
@@ -420,18 +386,13 @@ export default function PlannerPage() {
                           >
                             Day
                           </Label>
-                          <select
+                          <FormSelect
                             id="slotDay"
                             value={slotDay}
-                            onChange={(e) => setSlotDay(e.target.value)}
-                            className="w-full h-8 px-2 rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-xs focus:outline-none"
-                          >
-                            {DAYS.map((d) => (
-                              <option key={d} value={d}>
-                                {d}
-                              </option>
-                            ))}
-                          </select>
+                            onChange={setSlotDay}
+                            size="sm"
+                            options={DAYS.map((d) => ({ value: d, label: d }))}
+                          />
                         </div>
                         <div>
                           <Label
@@ -518,199 +479,110 @@ export default function PlannerPage() {
 
       {/* ────────────── REMINDERS TAB ────────────── */}
       {activeTab === "reminders" && (
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-          {/* Rules list */}
-          <div className="lg:col-span-2">
-            <Card className="border-zinc-200/60 dark:border-zinc-800/60 bg-white/50 dark:bg-zinc-900/50 backdrop-blur-md">
-              <CardHeader>
-                <CardTitle className="text-xl font-bold">Configured Rules</CardTitle>
-                <CardDescription>Active notification triggers for calendar events.</CardDescription>
-              </CardHeader>
-              <CardContent>
-                {rulesLoading ? (
-                  <div className="flex flex-col items-center justify-center py-20 text-zinc-400">
-                    <Loader2 className="h-8 w-8 animate-spin text-zinc-950 dark:text-zinc-50 mb-2" />
-                    <span>Loading rules...</span>
-                  </div>
-                ) : (rules || []).length === 0 ? (
-                  <div className="text-center py-16 text-zinc-400 dark:text-zinc-500">
-                    <Bell className="h-12 w-12 mx-auto stroke-1 opacity-50 mb-3" />
-                    No reminder rules yet. Add one in the panel on the right.
-                  </div>
-                ) : (
-                  <div className="space-y-4">
-                    {(rules || []).map((rule) => (
+        <Card className="border-zinc-200/60 dark:border-zinc-800/60 bg-white/50 dark:bg-zinc-900/50 backdrop-blur-md">
+          <CardHeader>
+            <CardTitle className="text-xl font-bold">Your Reminders</CardTitle>
+            <CardDescription>
+              Reminder rules linked to calendar events. Create new ones from the Calendar when
+              editing an event.
+            </CardDescription>
+          </CardHeader>
+          <CardContent>
+            {rulesLoading ? (
+              <div className="flex flex-col items-center justify-center py-20 text-zinc-400">
+                <Loader2 className="h-8 w-8 animate-spin text-zinc-950 dark:text-zinc-50 mb-2" />
+                <span>Loading reminders...</span>
+              </div>
+            ) : (rules || []).length === 0 ? (
+              <div className="text-center py-16 text-zinc-400 dark:text-zinc-500">
+                <Bell className="h-12 w-12 mx-auto stroke-1 opacity-50 mb-3" />
+                <p>No reminder rules yet.</p>
+                <p className="text-sm mt-2 max-w-sm mx-auto">
+                  Open an event in Calendar and enable a reminder there to see it listed here.
+                </p>
+              </div>
+            ) : (
+              <div className="space-y-4">
+                {(rules || []).map((rule) => (
+                  <div
+                    key={rule.id}
+                    className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-4 rounded-xl border border-zinc-100 dark:border-zinc-800 bg-white/50 dark:bg-zinc-900/30 hover:border-zinc-200 dark:hover:border-zinc-700 transition-all"
+                  >
+                    <div className="flex items-start gap-3.5">
                       <div
-                        key={rule.id}
-                        className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-4 rounded-xl border border-zinc-100 dark:border-zinc-800 bg-white/50 dark:bg-zinc-900/30 hover:border-zinc-200 dark:hover:border-zinc-700 transition-all"
+                        className={`mt-0.5 p-2 rounded-xl ${
+                          rule.enabled
+                            ? "bg-blue-500/10 text-blue-500"
+                            : "bg-zinc-100 text-zinc-400 dark:bg-zinc-800"
+                        }`}
                       >
-                        <div className="flex items-start gap-3.5">
-                          <div
-                            className={`mt-0.5 p-2 rounded-xl ${
-                              rule.enabled
-                                ? "bg-blue-500/10 text-blue-500"
-                                : "bg-zinc-100 text-zinc-400 dark:bg-zinc-800"
-                            }`}
+                        <Bell className="h-5 w-5" />
+                      </div>
+                      <div>
+                        <h4 className="font-bold text-sm text-zinc-900 dark:text-zinc-50">
+                          {getEventName(rule.eventId)}
+                        </h4>
+                        <div className="flex flex-wrap items-center gap-2 mt-1.5">
+                          <Badge
+                            variant="secondary"
+                            className="rounded-lg text-[10px] uppercase font-bold py-0.5 px-2 bg-zinc-100 text-zinc-500 dark:bg-zinc-800 dark:text-zinc-400 shadow-none border-none"
                           >
-                            <Bell className="h-5 w-5" />
-                          </div>
-                          <div>
-                            <h4 className="font-bold text-sm text-zinc-900 dark:text-zinc-50">
-                              {getEventName(rule.eventId)}
-                            </h4>
-                            <div className="flex flex-wrap items-center gap-2 mt-1.5">
-                              <Badge
-                                variant="secondary"
-                                className="rounded-lg text-[10px] uppercase font-bold py-0.5 px-2 bg-zinc-100 text-zinc-500 dark:bg-zinc-800 dark:text-zinc-400 shadow-none border-none"
-                              >
-                                {rule.channel === "both" ? "WhatsApp & Web" : rule.channel}
-                              </Badge>
-                              <Badge
-                                variant="secondary"
-                                className="rounded-lg text-[10px] font-bold py-0.5 px-2 bg-zinc-100 text-zinc-500 dark:bg-zinc-800 dark:text-zinc-400 shadow-none border-none"
-                              >
-                                {rule.remindBeforeMinutes}m before
-                              </Badge>
-                            </div>
-                          </div>
-                        </div>
-
-                        <div className="flex items-center gap-3 justify-end">
-                          <Button
-                            size="sm"
-                            variant="ghost"
-                            onClick={() =>
-                              toggleRuleMutation.mutate({ id: rule.id, enabled: !rule.enabled })
-                            }
-                            className={`flex items-center gap-1.5 text-xs rounded-xl cursor-pointer ${
-                              rule.enabled
-                                ? "text-emerald-600 dark:text-emerald-400 hover:bg-emerald-50 dark:hover:bg-emerald-950/20"
-                                : "text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-800"
-                            }`}
+                            {rule.channel === "both" ? "WhatsApp & Web" : rule.channel}
+                          </Badge>
+                          <Badge
+                            variant="secondary"
+                            className="rounded-lg text-[10px] font-bold py-0.5 px-2 bg-zinc-100 text-zinc-500 dark:bg-zinc-800 dark:text-zinc-400 shadow-none border-none"
                           >
-                            {rule.enabled ? (
-                              <>
-                                <ShieldCheck className="h-4 w-4" />
-                                Enabled
-                              </>
-                            ) : (
-                              <>
-                                <ShieldAlert className="h-4 w-4" />
-                                Disabled
-                              </>
-                            )}
-                          </Button>
-                          <Button
-                            size="icon"
-                            variant="ghost"
-                            onClick={() => {
-                              if (confirm("Delete this reminder rule?")) {
-                                deleteRuleMutation.mutate(rule.id);
-                              }
-                            }}
-                            className="text-zinc-400 hover:text-red-500 hover:bg-red-50 dark:hover:bg-red-950/20 rounded-xl cursor-pointer"
-                          >
-                            <Trash2 className="h-4 w-4" />
-                          </Button>
+                            {rule.remindBeforeMinutes}m before
+                          </Badge>
                         </div>
                       </div>
-                    ))}
+                    </div>
+
+                    <div className="flex items-center gap-3 justify-end">
+                      <Button
+                        size="sm"
+                        variant="ghost"
+                        onClick={() =>
+                          toggleRuleMutation.mutate({ id: rule.id, enabled: !rule.enabled })
+                        }
+                        className={`flex items-center gap-1.5 text-xs rounded-xl cursor-pointer ${
+                          rule.enabled
+                            ? "text-emerald-600 dark:text-emerald-400 hover:bg-emerald-50 dark:hover:bg-emerald-950/20"
+                            : "text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-800"
+                        }`}
+                      >
+                        {rule.enabled ? (
+                          <>
+                            <ShieldCheck className="h-4 w-4" />
+                            Enabled
+                          </>
+                        ) : (
+                          <>
+                            <ShieldAlert className="h-4 w-4" />
+                            Disabled
+                          </>
+                        )}
+                      </Button>
+                      <Button
+                        size="icon"
+                        variant="ghost"
+                        onClick={() => {
+                          if (confirm("Delete this reminder rule?")) {
+                            deleteRuleMutation.mutate(rule.id);
+                          }
+                        }}
+                        className="text-zinc-400 hover:text-red-500 hover:bg-red-50 dark:hover:bg-red-950/20 rounded-xl cursor-pointer"
+                      >
+                        <Trash2 className="h-4 w-4" />
+                      </Button>
+                    </div>
                   </div>
-                )}
-              </CardContent>
-            </Card>
-          </div>
-
-          {/* Add rule form */}
-          <div>
-            <Card className="border-zinc-200/60 dark:border-zinc-800/60 bg-white/50 dark:bg-zinc-900/50 backdrop-blur-md">
-              <CardHeader>
-                <CardTitle className="text-lg font-bold">New Reminder</CardTitle>
-                <CardDescription>Bind a timing notification to a calendar event.</CardDescription>
-              </CardHeader>
-              <CardContent>
-                <form onSubmit={handleCreateRule} className="space-y-4">
-                  <div className="space-y-1.5">
-                    <Label
-                      htmlFor="eventSelect"
-                      className="text-xs font-bold uppercase tracking-wider text-zinc-400"
-                    >
-                      Target Event
-                    </Label>
-                    <select
-                      id="eventSelect"
-                      value={newEventId}
-                      onChange={(e) => setNewEventId(e.target.value)}
-                      required
-                      className="w-full h-11 px-3 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-sm focus:outline-none"
-                    >
-                      <option value="">-- Choose Event --</option>
-                      {unlinkedEvents.map((ev) => (
-                        <option key={ev.id ?? ""} value={ev.id ?? ""}>
-                          {ev.summary ?? "No Title"}
-                        </option>
-                      ))}
-                    </select>
-                  </div>
-
-                  <div className="space-y-1.5">
-                    <Label
-                      htmlFor="newChannel"
-                      className="text-xs font-bold uppercase tracking-wider text-zinc-400"
-                    >
-                      Dispatch Channel
-                    </Label>
-                    <select
-                      id="newChannel"
-                      value={newChannel}
-                      onChange={(e) => setNewChannel(e.target.value)}
-                      className="w-full h-11 px-3 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-sm focus:outline-none"
-                    >
-                      <option value="both">Both (Web & WhatsApp)</option>
-                      <option value="whatsapp">WhatsApp Only</option>
-                      <option value="web">Web Dashboard Only</option>
-                    </select>
-                  </div>
-
-                  <div className="space-y-1.5">
-                    <Label
-                      htmlFor="newMinutes"
-                      className="text-xs font-bold uppercase tracking-wider text-zinc-400"
-                    >
-                      Remind Before
-                    </Label>
-                    <select
-                      id="newMinutes"
-                      value={newMinutes}
-                      onChange={(e) => setNewMinutes(e.target.value)}
-                      className="w-full h-11 px-3 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-sm focus:outline-none"
-                    >
-                      <option value="5">5 minutes</option>
-                      <option value="10">10 minutes</option>
-                      <option value="15">15 minutes</option>
-                      <option value="30">30 minutes</option>
-                      <option value="60">1 hour</option>
-                    </select>
-                  </div>
-
-                  {createError && <p className="text-sm text-red-500 font-medium">{createError}</p>}
-
-                  <Button
-                    type="submit"
-                    disabled={createRuleMutation.isPending || !newEventId}
-                    className="w-full mt-2 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-white dark:bg-white dark:hover:bg-zinc-100 dark:text-zinc-950 font-semibold cursor-pointer active:scale-[0.98] transition-all"
-                  >
-                    {createRuleMutation.isPending ? (
-                      <Loader2 className="h-4 w-4 animate-spin" />
-                    ) : (
-                      "Schedule Reminder"
-                    )}
-                  </Button>
-                </form>
-              </CardContent>
-            </Card>
-          </div>
-        </div>
+                ))}
+              </div>
+            )}
+          </CardContent>
+        </Card>
       )}
     </div>
   );

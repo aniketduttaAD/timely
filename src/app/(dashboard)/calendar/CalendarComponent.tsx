@@ -50,6 +50,7 @@ import {
   Check,
 } from "lucide-react";
 import { Separator } from "@/components/ui/separator";
+import { FormSelect } from "@/components/form-select";
 import {
   DateTimePicker,
   parseDateTimeLocalString,
@@ -537,7 +538,7 @@ export default function CalendarComponent({ onEventCountChange }: CalendarCompon
   const isPending = createMutation.isPending || updateMutation.isPending;
 
   return (
-    <div className="flex-1 flex flex-col min-h-0 gap-2 sm:gap-3">
+    <div className="flex flex-col gap-2 sm:gap-3 md:flex-1 md:min-h-0">
       {isMobile && (
         <Button
           type="button"
@@ -833,16 +834,17 @@ export default function CalendarComponent({ onEventCountChange }: CalendarCompon
                         >
                           Channel
                         </Label>
-                        <select
+                        <FormSelect
                           id="channel"
                           value={channel}
-                          onChange={(e) => setChannel(e.target.value)}
-                          className="w-full h-9 px-3 rounded-xl border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-xs focus:outline-none cursor-pointer"
-                        >
-                          <option value="both">Web & WhatsApp</option>
-                          <option value="whatsapp">WhatsApp</option>
-                          <option value="web">Web Only</option>
-                        </select>
+                          onChange={setChannel}
+                          size="sm"
+                          options={[
+                            { value: "both", label: "Web & WhatsApp" },
+                            { value: "whatsapp", label: "WhatsApp" },
+                            { value: "web", label: "Web Only" },
+                          ]}
+                        />
                       </div>
                       <div className="space-y-1.5">
                         <Label
@@ -851,18 +853,19 @@ export default function CalendarComponent({ onEventCountChange }: CalendarCompon
                         >
                           Timing
                         </Label>
-                        <select
+                        <FormSelect
                           id="remindBefore"
                           value={remindBefore}
-                          onChange={(e) => setRemindBefore(e.target.value)}
-                          className="w-full h-9 px-3 rounded-xl border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-xs focus:outline-none cursor-pointer"
-                        >
-                          <option value="5">5 min before</option>
-                          <option value="10">10 min before</option>
-                          <option value="15">15 min before</option>
-                          <option value="30">30 min before</option>
-                          <option value="60">1 hr before</option>
-                        </select>
+                          onChange={setRemindBefore}
+                          size="sm"
+                          options={[
+                            { value: "5", label: "5 min before" },
+                            { value: "10", label: "10 min before" },
+                            { value: "15", label: "15 min before" },
+                            { value: "30", label: "30 min before" },
+                            { value: "60", label: "1 hr before" },
+                          ]}
+                        />
                       </div>
                     </div>
                   </div>

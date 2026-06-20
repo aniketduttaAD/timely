@@ -123,7 +123,7 @@ export default function TasksPage() {
   };
 
   return (
-    <div className="space-y-3 sm:space-y-6 max-w-4xl pb-1">
+    <div className="space-y-3 sm:space-y-6 max-w-4xl">
       <div className="space-y-1">
         <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-zinc-900 dark:text-zinc-50 flex items-center gap-2">
           <CheckSquare className="h-6 w-6 sm:h-8 sm:w-8" />

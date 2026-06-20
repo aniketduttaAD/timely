@@ -26,7 +26,7 @@ export default async function DashboardLayout({ children }: SidebarProps) {
       : "U";
 
   return (
-    <div className="flex h-screen w-screen bg-zinc-50 dark:bg-zinc-950 text-zinc-950 dark:text-zinc-50 overflow-hidden font-sans">
+    <div className="flex h-dvh max-h-dvh w-full bg-zinc-50 dark:bg-zinc-950 text-zinc-950 dark:text-zinc-50 overflow-hidden font-sans">
       <div className="absolute inset-0 bg-[linear-gradient(to_right,#80808005_1px,transparent_1px),linear-gradient(to_bottom,#80808005_1px,transparent_1px)] bg-[size:24px_24px] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_100%)] pointer-events-none" />
 
       {/* Desktop sidebar */}
@@ -114,12 +114,11 @@ export default async function DashboardLayout({ children }: SidebarProps) {
           <WhatsAppSyncWidget />
         </div>
 
-        {/* Mobile bottom nav */}
-        <MobileBottomNav />
-
-        <main className="flex-1 overflow-y-auto overscroll-y-contain pb-[calc(5.25rem+env(safe-area-inset-bottom,0px))] md:pb-6 px-3 py-3 sm:p-6 md:p-8 min-h-0">
-          <div className="max-w-7xl mx-auto h-full flex flex-col">{children}</div>
+        <main className="flex-1 overflow-y-auto overscroll-y-contain [-webkit-overflow-scrolling:touch] min-h-0 px-3 py-3 sm:p-6 md:p-8 md:pb-8 max-md:pb-[var(--mobile-bottom-nav-offset)] max-md:scroll-pb-[var(--mobile-bottom-nav-offset)]">
+          <div className="max-w-7xl mx-auto w-full min-h-min">{children}</div>
         </main>
+
+        <MobileBottomNav />
       </div>
     </div>
   );

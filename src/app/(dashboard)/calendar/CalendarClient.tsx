@@ -20,7 +20,7 @@ export default function CalendarClient() {
   const [eventCount, setEventCount] = useState<number | null>(null);
 
   return (
-    <div className="flex flex-col gap-4 sm:gap-8 pb-1">
+    <div className="flex flex-col gap-4 sm:gap-8">
       <div className="flex flex-col gap-2 sm:gap-3 sm:flex-row sm:items-start sm:justify-between">
         <div className="space-y-1">
           <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-zinc-900 dark:text-zinc-50">

@@ -6,7 +6,7 @@ import { LayoutDashboard, Calendar, BookOpen, CheckSquare } from "lucide-react";
 
 const navItems = [
   { name: "Dashboard", href: "/dashboard", icon: LayoutDashboard, short: "Home" },
-  { name: "Calendar", href: "/calendar", icon: Calendar, short: "Cal" },
+  { name: "Calendar", href: "/calendar", icon: Calendar, short: "Calendar" },
   { name: "Tasks", href: "/tasks", icon: CheckSquare, short: "Tasks" },
   { name: "Planner", href: "/study", icon: BookOpen, short: "Plan" },
 ];
@@ -52,7 +52,7 @@ export function MobileBottomNav() {
 
   return (
     <div
-      className="md:hidden fixed inset-x-0 bottom-0 z-30 pointer-events-none px-3 pb-[max(0.625rem,env(safe-area-inset-bottom))]"
+      className="md:hidden fixed inset-x-0 bottom-0 z-30 pointer-events-none px-3 pb-[env(safe-area-inset-bottom,0px)]"
       aria-hidden={false}
     >
       <nav className="pointer-events-auto mx-auto flex max-w-lg items-stretch gap-0.5 rounded-2xl border border-zinc-200/80 dark:border-zinc-800/80 bg-white/95 dark:bg-zinc-900/95 p-1 shadow-[0_-4px_24px_rgba(0,0,0,0.06)] dark:shadow-[0_-4px_24px_rgba(0,0,0,0.35)] backdrop-blur-xl">
